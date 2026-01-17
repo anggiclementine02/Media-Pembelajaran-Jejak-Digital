@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aktivitas & Game - Jejak Digital</title>
+    <style>
+        /* --- VARIABLES --- */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --success: #10b981;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --border-light: #e2e8f0;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* --- HEADER SIMPLE --- */
+        .header-simple {
+            background: white;
+            padding: 20px 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .back-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .page-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .main-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .description {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- BUTTONS GRID --- */
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        /* --- ACTIVITY CARD --- */
+        .activity-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--border-light);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .activity-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+        }
+
+        .card-game::after {
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+        }
+
+        .card-task::after {
+            background: linear-gradient(90deg, var(--success), #34d399);
+        }
+
+        .card-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .card-game .card-icon {
+            color: var(--primary);
+        }
+
+        .card-task .card-icon {
+            color: var(--success);
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .card-desc {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .start-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .card-game .start-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .card-game .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+        }
+
+        .card-task .start-btn {
+            background: linear-gradient(135deg, var(--success), #34d399);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+        }
+
+        .card-task .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+        }
+
+        /* --- FOOTER SIMPLE --- */
+        .footer-simple {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .header-simple {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .buttons-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .activity-card {
+                padding: 30px 20px;
+            }
+            
+            .card-title {
+                font-size: 1.6rem;
+            }
+            
+            .card-icon {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .description {
+                font-size: 1rem;
+            }
+            
+            .page-title {
+                font-size: 1.1rem;
+            }
+            
+            .back-btn {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+            
+            .back-btn span {
+                display: none;
+            }
+            
+            .back-btn i {
+                margin: 0;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Simple -->
+    <div class="header-simple">
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-home"></i>
+            <span>Kembali ke Beranda</span>
+        </a>
+        <div class="page-title">
+            <i class="fas fa-gamepad"></i>
+            <span>Aktivitas & Game</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <h1 class="main-title">Pilih Aktivitas</h1>
+        <p class="description">
+            Pilih salah satu aktivitas di bawah ini untuk memulai pembelajaran interaktif tentang jejak digital
+        </p>
+
+        <div class="buttons-grid">
+            
+            <!-- Game Interaktif -->
+            <a href="game-jejak-digital.html" class="activity-card card-game">
+                <div class="card-icon">🎮</div>
+                <h2 class="card-title">Game Interaktif</h2>
+                <p class="card-desc">
+                    Mainkan game edukasi yang menyenangkan untuk memahami risiko dan cara melindungi jejak digital di media sosial.
+                </p>
+                <div class="start-btn">
+                    <i class="fas fa-play-circle"></i>
+                    <span>Mulai Main Game</span>
+                </div>
+            </a>
+
+            <!-- Tugas Analisis -->
+            <a href="tugas.html#aktivitas-individu" class="activity-card card-task">
+                <div class="card-icon">📝</div>
+                <h2 class="card-title">Tugas Analisis</h2>
+                <p class="card-desc">
+                    Analisis jejak digital di media sosial Anda sendiri atau di sekitar Anda. Identifikasi postingan berisiko dan pelajari cara mengelola reputasi digital.
+                </p>
+                <div class="start-btn">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Lihat Tugas Lengkap</span>
+                </div>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- Footer Simple -->
+    <div class="footer-simple">
+        <p><i class="fas fa-graduation-cap"></i> Media Pembelajaran Interaktif - Jejak Digital</p>
+        <p style="margin-top: 10px; font-size: 0.85rem;">Informatika Kelas VIII • Sekolah Menengah Pertama</p>
+    </div>
+
+</body>
+</html>

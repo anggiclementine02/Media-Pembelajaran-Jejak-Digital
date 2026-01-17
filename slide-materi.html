@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide Presentasi: Jejak Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #60a5fa;
+            --bg-light: #f8fafc;
+            --bg-card: #ffffff;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --border-light: #e2e8f0;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Main Container */
+        .main-container {
+            width: 100%;
+            max-width: 1100px;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        /* Header - Fixed Position */
+        .header {
+            background: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-light);
+            position: relative;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .back-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .header-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .slide-counter {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .activity-btn {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .activity-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Slide Container */
+        .slide-container {
+            height: 550px;
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+        }
+
+        /* Slide */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 550px;
+            padding: 40px 60px 120px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(100px);
+            transition: opacity 0.5s ease, transform 0.5s ease, visibility 0s 0.5s;
+            text-align: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        /* Content Styles */
+        .slide-icon {
+            font-size: 5rem;
+            margin-bottom: 30px;
+            margin-top: 20px;
+            color: var(--primary);
+            filter: drop-shadow(0 4px 8px rgba(37, 99, 235, 0.2));
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .sub-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .content-text {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            max-width: 800px;
+        }
+
+        /* Two Column Layout */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .column {
+            background: linear-gradient(135deg, rgba(240, 249, 255, 0.9), rgba(219, 234, 254, 0.9));
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border-light);
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .column:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
+        }
+
+        .column-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* List Styles */
+        .content-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px auto;
+            text-align: left;
+            max-width: 800px;
+        }
+
+        .content-list li {
+            padding: 10px 0 10px 35px;
+            position: relative;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .content-list li:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 18px;
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        /* Numbered List */
+        .numbered-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px auto;
+            counter-reset: item;
+            text-align: left;
+            max-width: 800px;
+        }
+
+        .numbered-list li {
+            counter-increment: item;
+            padding: 10px 0 10px 45px;
+            position: relative;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .numbered-list li:before {
+            content: counter(item);
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 30px;
+            height: 30px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        /* Image */
+        .slide-image {
+            max-width: 400px;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            margin: 20px 0;
+            transition: transform 0.3s ease;
+        }
+
+        .slide-image:hover {
+            transform: scale(1.05);
+        }
+
+        /* Navigation Buttons */
+        .slide-nav {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            width: 100%;
+            max-width: 1020px;
+            padding: 0 20px;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .nav-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+            pointer-events: all;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+        }
+
+        .nav-btn:disabled {
+            background: #cbd5e1;
+            color: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+      
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                max-width: 900px;
+            }
+            
+            .main-title {
+                font-size: 3rem;
+            }
+            
+            .slide {
+                padding: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                max-width: 700px;
+            }
+            
+            .header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .header-left, .header-right {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .header-title {
+                font-size: 1.1rem;
+            }
+            
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .sub-title {
+                font-size: 1.5rem;
+            }
+            
+            .content-text {
+                font-size: 1.1rem;
+            }
+            
+            .slide {
+                padding: 30px 20px 140px;
+            }
+            
+            .two-column {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .slide-image {
+                max-width: 300px;
+            }
+            
+            .slide-nav {
+                max-width: 660px;
+                bottom: 20px;
+            }
+            
+            .slide-dots {
+                bottom: 70px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-container {
+                max-width: 95%;
+            }
+            
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .sub-title {
+                font-size: 1.3rem;
+            }
+            
+            .slide-icon {
+                font-size: 4rem;
+            }
+            
+            .slide {
+                padding: 20px 15px 160px;
+            }
+            
+            .nav-btn {
+                padding: 10px 16px;
+                font-size: 0.9rem;
+            }
+            
+            .nav-btn span {
+                display: none;
+            }
+            
+            .back-btn, .activity-btn {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+            
+            .back-btn span, .activity-btn span {
+                display: none;
+            }
+            
+            .content-list li {
+                font-size: 1rem;
+            }
+            
+            .numbered-list li {
+                font-size: 1rem;
+            }
+            
+            .column-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <a href="index.html" class="back-btn">
+                    <i class="fas fa-home"></i>
+                    <span>Kembali ke Beranda</span>
+                </a>
+                <div class="header-title">
+                    <i class="fas fa-shoe-prints"></i>
+                    <span>Slide Presentasi: Jejak Digital</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="slide-counter" id="slideCounter">1/9</div>
+                <a href="aktivitas.html" class="activity-btn">
+                    <i class="fas fa-gamepad"></i>
+                    <span>Lanjut ke Aktivitas</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Slide Container -->
+        <div class="slide-container" id="slideContainer">
+            <!-- Slide 1: Pengertian Jejak Digital -->
+            <div class="slide active" id="slide1">
+                <div class="slide-icon">🔍</div>
+                <h1 class="main-title">Pengertian Jejak Digital</h1>
+                <p class="content-text">Bayangkan jejak kaki kita di Pantai yang sering kita kunjungi</p>
+            </div>
+
+            <!-- Slide 2: Penjelasan detail -->
+            <div class="slide" id="slide2">
+                <h3 class="content-text">Jejak digital atau sering disebut jejak elektronik merupakan jejak data yang ditinggalkan seseorang ketika menggunakan internet. </h3>
+                <img src="https://cdn.rri.co.id/berita/Banjarmasin/o/1763346528409-bac6c069-04b1-4dvfv107-8027-8dddc55869c0/zwk6waaale8o1fy.jpeg" 
+                     alt="Ilustrasi Jejak Digital" class="slide-image">
+                <p class="content-text">
+                   Sama seperti jejak kaki di pasir Pantai Lasiana, setiap klik, like, komentar, atau postingan kita akan meninggalkan bekas di media sosial.
+                </p>
+                <ul class="content-list">
+                    <li>Setiap klik, like, komentar meninggalkan jejak</li>
+                    <li>Data yang dikirim dan diterima tersimpan di server</li>
+                    <li>Bersifat permanen dan dapat dilacak</li>
+                </ul>
+            </div>
+
+            <!-- Slide 3: Jenis-Jenis Jejak Digital -->
+            <div class="slide" id="slide3">
+                <div class="slide-icon">📊</div>
+                <h1 class="main-title">Jenis-Jenis Jejak Digital</h1>
+                <p class="content-text">Dua kategori utama berdasarkan cara terbentuknya</p>
+            </div>
+
+            <!-- Slide 4: Jejak Digital Aktif -->
+            <div class="slide" id="slide4">
+                <h1 class="main-title">Jejak Digital Aktif</h1>
+                <div class="sub-title"><i class="fas fa-bullhorn"></i> Data yang disengaja dibagikan</div>
+                <div class="two-column">
+                    <div class="column">
+                        <div class="column-title"><i class="fas fa-share-alt"></i> Contoh Aktivitas</div>
+                        <ul class="content-list">
+                            <li>Posting di media sosial</li>
+                            <li>Mengisi formulir online</li>
+                            <li>Mengirim email</li>
+                            <li>Mengunggah foto/video</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <div class="column-title"><i class="fas fa-check-circle"></i> Karakteristik</div>
+                        <ul class="content-list">
+                            <li>Dilakukan dengan sengaja</li>
+                            <li>Kontrol ada di tangan kita</li>
+                            <li>Mudah dikenali sumbernya</li>
+                            <li>Dapat diatur privasinya</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Jejak Digital Pasif -->
+            <div class="slide" id="slide5">
+                <h1 class="main-title">Jejak Digital Pasif</h1>
+                <div class="sub-title"><i class="fas fa-user-secret"></i> Data yang terkumpul otomatis</div>
+                <div class="two-column">
+                    <div class="column">
+                        <div class="column-title"><i class="fas fa-database"></i> Contoh Data</div>
+                        <ul class="content-list">
+                            <li>Riwayat pencarian</li>
+                            <li>Lokasi dan alamat IP</li>
+                            <li>Waktu kunjungan website</li>
+                            <li>Cookies browser</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <div class="column-title"><i class="fas fa-cogs"></i> Karakteristik</div>
+                        <ul class="content-list">
+                            <li>Terjadi tanpa disadari</li>
+                            <li>Dikumpulkan otomatis</li>
+                            <li>Sulit dikontrol sepenuhnya</li>
+                            <li>Untuk analisis pengguna</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6: Mengapa Jejak Digital Penting? -->
+            <div class="slide" id="slide6">
+                <div class="slide-icon">⚠️</div>
+                <h1 class="main-title">Mengapa Jejak Digital Penting?</h1>
+                <p class="content-text">Pengaruhnya terhadap masa depan kita</p>
+            </div>
+
+            <!-- Slide 7: Alasan pentingnya -->
+            <div class="slide" id="slide7">
+                <h1 class="main-title">Alasan Pentingnya</h1>
+                <ul class="content-list">
+                    <li><strong>Reputasi Digital:</strong> Menentukan citra online yang dilihat semua orang</li>
+                    <li><strong>Peluang Pendidikan:</strong> Sekolah dan kampus cek media sosial calon siswa</li>
+                    <li><strong>Karier Profesional:</strong> Perusahaan screening calon pegawai via online</li>
+                    <li><strong>Keamanan Data:</strong> Risiko pencurian identitas dan penyalahgunaan</li>
+                    <li><strong>Hubungan Sosial:</strong> Mempengaruhi cara orang melihat kita</li>
+                </ul>
+                <p class="content-text" style="margin-top: 20px; color: var(--primary); font-weight: 600;">
+                    "Jejak digital adalah resume digital kita"
+                </p>
+            </div>
+
+            <!-- Slide 8: Cara Melindungi Jejak Digital -->
+            <div class="slide" id="slide8">
+                <h1 class="main-title">Cara Melindungi Jejak Digital</h1>
+                <div class="sub-title"><i class="fas fa-shield-alt"></i> Tips Keamanan Digital</div>
+                <ol class="numbered-list">
+                    <li>Periksa info pribadi secara berkala di internet</li>
+                    <li>Hindari oversharing (berbagi berlebihan)</li>
+                    <li>Gunakan situs dengan <strong>https://</strong></li>
+                    <li>Jangan klik link mencurigakan</li>
+                    <li>Hapus akun tidak terpakai</li>
+                    <li>Bangun citra positif online</li>
+                    <li>Pikirkan sebelum posting (THINK)</li>
+                </ol>
+            </div>
+
+            <!-- Slide 9: Kesimpulan -->
+            <div class="slide" id="slide9">
+                <div class="slide-icon">✅</div>
+                <h1 class="main-title">Kesimpulan</h1>
+                <ul class="content-list">
+                    <li>Jejak digital bersifat <strong>permanen</strong> dan <strong>bisa dilacak</strong></li>
+                    <li>Terdiri dari jejak <strong>aktif</strong> (disengaja) dan <strong>pasif</strong> (otomatis)</li>
+                    <li>Sangat penting untuk <strong>reputasi dan masa depan</strong></li>
+                    <li>Harus <strong>dijaga dan dilindungi</strong> dengan bijak</li>
+                    <li><strong>Think before you post!</strong> Selalu pikirkan konsekuensinya</li>
+                </ul>
+                <p class="content-text" style="margin-top: 30px; color: var(--primary-dark); font-weight: 700; font-size: 1.4rem;">
+                    Jadilah pengguna internet yang bijak dan bertanggung jawab!
+                </p>
+            </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="slide-nav">
+            <button class="nav-btn" id="prevBtn">
+                <i class="fas fa-arrow-left"></i>
+                <span>Sebelumnya</span>
+            </button>
+            <button class="nav-btn" id="nextBtn">
+                <span>Selanjutnya</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+
+     
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const slideCounter = document.getElementById('slideCounter');
+        const slideDots = document.getElementById('slideDots');
+        const slideContainer = document.getElementById('slideContainer');
+
+        function initSlides() {
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                dot.dataset.index = i;
+                dot.addEventListener('click', () => goToSlide(i));
+                slideDots.appendChild(dot);
+            }
+            updateSlide();
+            updateDots();
+        }
+
+        function goToSlide(index) {
+            if (index >= 0 && index < totalSlides) {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = index;
+                slides[currentSlide].classList.add('active');
+                updateSlide();
+                updateDots();
+                slideContainer.scrollTop = 0;
+            }
+        }
+
+        function updateSlide() {
+            slideCounter.textContent = `${currentSlide + 1}/${totalSlides}`;
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+        }
+
+        function updateDots() {
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) goToSlide(currentSlide - 1);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' && currentSlide > 0) {
+                goToSlide(currentSlide - 1);
+            } else if (e.key === 'ArrowRight' && currentSlide < totalSlides - 1) {
+                goToSlide(currentSlide + 1);
+            } else if (e.key === 'Home') {
+                goToSlide(0);
+            } else if (e.key === 'End') {
+                goToSlide(totalSlides - 1);
+            }
+        });
+
+        initSlides();
+    </script>
+</body>
+</html>

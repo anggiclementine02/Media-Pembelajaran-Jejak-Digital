@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas: Analisis Jejak Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #60a5fa;
+            --bg-light: #f8fafc;
+            --bg-card: #ffffff;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --border-light: #e2e8f0;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Main Container */
+        .main-container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 25px 40px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-title i {
+            font-size: 2rem;
+            background: rgba(255, 255, 255, 0.2);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .header-title h1 {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .header-right .activity-btn {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .activity-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Content Container */
+        .content-container {
+            padding: 40px;
+        }
+
+        /* Tugas Header */
+        .tugas-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .tugas-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .tugas-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .tugas-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Tugas Content */
+        .tugas-content {
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.9), rgba(226, 232, 240, 0.9));
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-light);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .instructions-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .instructions-list li {
+            padding: 12px 0 12px 40px;
+            position: relative;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .instructions-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 16px;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .instructions-list li:nth-child(1)::before {
+            background: var(--primary);
+        }
+        .instructions-list li:nth-child(2)::before {
+            background: var(--success);
+        }
+        .instructions-list li:nth-child(3)::before {
+            background: var(--warning);
+        }
+
+        /* Table Styles */
+        .tugas-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 30px 0;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .tugas-table th {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+            border: none;
+        }
+
+        .tugas-table th:first-child {
+            width: 60px;
+            text-align: center;
+        }
+
+        .tugas-table td {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-dark);
+        }
+
+        .tugas-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .tugas-table tr:hover {
+            background: rgba(37, 99, 235, 0.03);
+        }
+
+        /* Input Styles */
+        .table-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border-light);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(248, 250, 252, 0.5);
+        }
+
+        .table-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            background: white;
+        }
+
+        .select-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border-light);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            background: rgba(248, 250, 252, 0.5);
+            cursor: pointer;
+        }
+
+        .select-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            background: white;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, var(--success), #34d399);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-back {
+            background: white;
+            color: var(--text-dark);
+            border: 2px solid var(--border-light);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Timeline */
+        .timeline {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            padding: 20px;
+            background: rgba(248, 250, 252, 0.8);
+            border-radius: 16px;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .timeline-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .timeline-text {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                max-width: 900px;
+            }
+            
+            .tugas-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                max-width: 700px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .header-left, .header-right {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .header-title h1 {
+                font-size: 1.8rem;
+            }
+            
+            .content-container {
+                padding: 30px 20px;
+            }
+            
+            .tugas-title {
+                font-size: 2rem;
+            }
+            
+            .tugas-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .timeline {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 20px;
+            }
+            
+            .header-title h1 {
+                font-size: 1.5rem;
+            }
+            
+            .back-btn, .activity-btn {
+                padding: 10px 16px;
+                font-size: 0.9rem;
+            }
+            
+            .tugas-title {
+                font-size: 1.8rem;
+            }
+            
+            .tugas-icon {
+                font-size: 3rem;
+            }
+            
+            .table-input, .select-input {
+                font-size: 0.9rem;
+                padding: 10px 12px;
+            }
+            
+            .tugas-table th, 
+            .tugas-table td {
+                padding: 15px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <a href="index.html" class="back-btn">
+                        <i class="fas fa-home"></i>
+                        <span>Kembali ke Beranda</span>
+                    </a>
+                    <div class="header-title">
+                        <i class="fas fa-tasks"></i>
+                        <h1>Tugas: Analisis Jejak Digital</h1>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <a href="aktivitas.html" class="activity-btn">
+                        <i class="fas fa-gamepad"></i>
+                        <span>Kembali ke Aktivitas</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Container -->
+        <div class="content-container">
+            <!-- Tugas Header -->
+            <div class="tugas-header">
+                <div class="tugas-icon">📝</div>
+                <h1 class="tugas-title">Analisis Jejak Digital</h1>
+                <p class="tugas-subtitle">
+                    Tugas individu untuk meningkatkan kesadaran tentang jejak digital dan dampaknya terhadap reputasi online. 
+                    Isi tabel berikut berdasarkan analisis aktivitas media sosial Anda.
+                </p>
+            </div>
+
+            <!-- Timeline -->
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-icon">1</div>
+                    <div class="timeline-text">Pilih Platform Media Sosial</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">2</div>
+                    <div class="timeline-text">Analisis Konten Berisiko</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">3</div>
+                    <div class="timeline-text">Isi Tabel Analisis</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">4</div>
+                    <div class="timeline-text">Kumpulkan Tugas</div>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="tugas-content">
+                <h3 class="section-title">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Instruksi Tugas</span>
+                </h3>
+                
+                <ol class="instructions-list">
+                    <li>
+                        <strong>Pilih Platform Media Sosial:</strong><br>
+                        Pilih satu (1) platform media sosial yang paling sering Anda gunakan (Instagram, TikTok, atau Facebook) untuk dianalisis.
+                    </li>
+                    <li>
+                        <strong>Analisis Konten Berisiko:</strong><br>
+                        <strong>Prioritas Konten Pribadi:</strong> Periksa dahulu postingan Anda sendiri. Temukan 2 postingan yang menurut Anda memiliki risiko merusak reputasi.<br>
+                        <strong>Jika Tidak Ada Postingan Pribadi:</strong> Temukan 2 postingan milik orang lain di beranda/FYP yang, jika itu adalah postingan Anda, akan merusak reputasi Anda.
+                    </li>
+                    <li>
+                        <strong>Isi Tabel Analisis:</strong><br>
+                        Isi tabel di bawah ini dengan data yang telah Anda kumpulkan. Jelaskan secara detail mengapa postingan tersebut berbahaya dan apa yang seharusnya dilakukan.
+                    </li>
+                </ol>
+
+                <div style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(251, 191, 36, 0.1)); padding: 20px; border-radius: 12px; margin-top: 20px; border-left: 4px solid var(--warning);">
+                    <h4 style="color: var(--warning); margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-clock"></i> Tenggat Waktu
+                    </h4>
+                    <p style="margin: 0; color: var(--text-dark);">
+                        Tugas ini harus diselesaikan dan dikumpulkan dalam waktu <strong>7 hari</strong> setelah diterima.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tabel Analisis -->
+            <div class="tugas-content">
+                <h3 class="section-title">
+                    <i class="fas fa-table"></i>
+                    <span>Tabel Analisis Jejak Digital</span>
+                </h3>
+                
+                <p style="margin-bottom: 20px; color: var(--text-light);">
+                    Isilah tabel berikut dengan analisis Anda terhadap postingan media sosial yang berisiko merusak reputasi:
+                </p>
+
+                <table class="tugas-table">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Sumber Postingan (Pribadi / Beranda)</th>
+                            <th>Deskripsi Postingan Berisiko (Garis Besar Konten)</th>
+                            <th>Mengapa Postingan Ini Berbahaya bagi Reputasi?</th>
+                            <th>Aksi yang Seharusnya Dilakukan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>
+                                <select class="select-input">
+                                    <option value="">Pilih Sumber...</option>
+                                    <option value="pribadi">Pribadi</option>
+                                    <option value="beranda">Beranda</option>
+                                </select>
+                            </td>
+                            <td><input type="text" class="table-input" placeholder="Contoh: Postingan keluhan tentang guru"></td>
+                            <td><input type="text" class="table-input" placeholder="Contoh: Dapat dianggap tidak sopan dan merusak citra"></td>
+                            <td><input type="text" class="table-input" placeholder="Contoh: Hapus postingan"></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>
+                                <select class="select-input">
+                                    <option value="">Pilih Sumber...</option>
+                                    <option value="pribadi">Pribadi</option>
+                                    <option value="beranda">Beranda</option>
+                                </select>
+                            </td>
+                            <td><input type="text" class="table-input" placeholder="Contoh: Komentar kasar di postingan teman"></td>
+                            <td><input type="text" class="table-input" placeholder="Contoh: Menunjukkan karakter tidak baik"></td>
+                            <td><input type="text" class="table-input" placeholder="Contoh: Edit atau hapus komentar"></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>
+                                <select class="select-input">
+                                    <option value="">Pilih Sumber...</option>
+                                    <option value="pribadi">Pribadi</option>
+                                    <option value="beranda">Beranda</option>
+                                </select>
+                            </td>
+                            <td><input type="text" class="table-input" placeholder="(Opsional) Tambahan jika perlu"></td>
+                            <td><input type="text" class="table-input" placeholder="Jelaskan risiko reputasi"></td>
+                            <td><input type="text" class="table-input" placeholder="Aksi yang direkomendasikan"></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p style="margin-top: 15px; font-style: italic; color: var(--text-light); font-size: 0.9rem;">
+                    *Catatan: Jika menemukan lebih dari 2 postingan berisiko, Anda dapat menambahkan baris tambahan.
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="action-btn btn-download" id="downloadBtn">
+                    <i class="fas fa-download"></i>
+                    <span>Download Formulir PDF</span>
+                </button>
+                
+                <a href="bab4-A.html" class="action-btn btn-back">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Kembali ke Materi</span>
+                </a>
+                
+                <button class="action-btn btn-submit" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Kirim Tugas</span>
+                </button>
+            </div>
+        </div>
+
+
+    </div>
+
+    <script>
+        // Download Button
+        document.getElementById('downloadBtn').addEventListener('click', function() {
+            alert('Formulir PDF akan segera diunduh. Jika tidak, silakan hubungi guru Anda.');
+        });
+
+        // Submit Button
+        document.getElementById('submitBtn').addEventListener('click', function() {
+            // Validasi form sederhana
+            const inputs = document.querySelectorAll('.table-input, .select-input');
+            let isEmpty = false;
+            
+            inputs.forEach(input => {
+                if (input.value.trim() === '' && !input.parentElement.parentElement.children[0].textContent.includes('3')) {
+                    isEmpty = true;
+                    input.style.borderColor = '#ef4444';
+                } else {
+                    input.style.borderColor = '#e2e8f0';
+                }
+            });
+            
+            if (isEmpty) {
+                alert('Harap isi semua kolom yang wajib diisi (kecuali baris opsional).');
+                return;
+            }
+            
+            // Simulasi pengiriman tugas
+            alert('Tugas berhasil dikirim! Terima kasih telah menyelesaikan tugas ini.');
+            
+            // Reset form
+            inputs.forEach(input => {
+                input.value = '';
+                if (input.tagName === 'SELECT') {
+                    input.selectedIndex = 0;
+                }
+            });
+        });
+
+        // Animasi hover pada timeline
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        timelineItems.forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Animasi tabel row hover
+        const tableRows = document.querySelectorAll('.tugas-table tbody tr');
+        tableRows.forEach(row => {
+            row.addEventListener('mouseenter', function() {
+                this.style.backgroundColor = 'rgba(37, 99, 235, 0.05)';
+            });
+            
+            row.addEventListener('mouseleave', function() {
+                this.style.backgroundColor = '';
+            });
+        });
+    </script>
+</body>
+</html>
